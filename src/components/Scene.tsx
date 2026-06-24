@@ -4,24 +4,20 @@ import { PerspectiveCamera } from '@react-three/drei'
 import * as THREE from 'three'
 import { usePointer } from '../hooks/usePointer'
 
-const ACCENT = '#8b7cf6'
-const ACCENT2 = '#22d3ee'
+const ACCENT = '#8b7cf6' // violet — outer wireframe + dust
+const ACCENT2 = '#22d3ee' // cyan — shell + inner wireframe
 const DUST_COUNT = 520
-// World-space x offset that pushes the shape to the right of the hero.
-// (The prototype keeps it centred via lookAt(origin); this is a deliberate
-// placement change. ~1 unit ≈ 12% of screen width, so 1.3 ≈ centre at ~66%.)
-const SHAPE_OFFSET_X = 1.3
 
 /**
- * Declarative R3F rebuild of the prototype's Three.js scene:
- *  - a wireframe icosahedron (EdgesGeometry)
- *  - a faint translucent shell mesh
- *  - an inner, counter-rotating wireframe icosahedron
- *  - a ~520-point dust field on a spherical shell
+ * Declarative R3F rebuild of the prototype's Three.js scene — a 1:1 port of the
+ * reference values:
+ *  - outer wireframe icosahedron (radius 1.65, detail 1)
+ *  - faint translucent shell mesh (same geometry)
+ *  - inner, counter-rotating wireframe icosahedron (radius 0.95, detail 0)
+ *  - a 520-point dust field on a spherical shell (radius 3..7)
  *
- * The group auto-rotates and parallaxes toward the pointer, and the camera
- * lerps toward the normalised pointer — all driven in useFrame, identical to
- * the original frame() logic.
+ * Everything lives in one group centred at the origin; the camera always looks
+ * at the origin, so the shape sits dead-centre — matching the prototype exactly.
  */
 export function Scene() {
   const pointer = usePointer()
@@ -29,17 +25,14 @@ export function Scene() {
   const inner = useRef<THREE.LineSegments>(null)
   const dust = useRef<THREE.Points>(null)
 
-  // Outer wireframe edges, built from a subdivided icosahedron (radius 1.65).
   const edgesGeometry = useMemo(
     () => new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.65, 1)),
     [],
   )
-  // Inner wireframe edges (radius 0.95, no subdivision).
   const innerEdgesGeometry = useMemo(
     () => new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(0.95, 0)),
     [],
   )
-  // Dust field: points scattered on a spherical shell, radius 3..7.
   const dustGeometry = useMemo(() => {
     const positions = new Float32Array(DUST_COUNT * 3)
     for (let i = 0; i < DUST_COUNT; i++) {
@@ -60,10 +53,12 @@ export function Scene() {
     const p = pointer.current
 
     if (group.current) {
+      // Slow Y auto-spin (0.12 rad/s) + pointer parallax.
       group.current.rotation.y = t * 0.12 + p.x * 0.35
       group.current.rotation.x = p.y * 0.22
     }
     if (inner.current) {
+      // Inner ico counter-rotates faster.
       inner.current.rotation.y = -t * 0.3
       inner.current.rotation.x = t * 0.18
     }
@@ -71,6 +66,7 @@ export function Scene() {
       dust.current.rotation.y = t * 0.03
     }
 
+    // Camera eases toward the pointer (depth parallax), always looking at origin.
     const cam = state.camera
     cam.position.x += (p.x * 0.4 - cam.position.x) * 0.04
     cam.position.y += (-p.y * 0.3 - cam.position.y) * 0.04
@@ -80,7 +76,8 @@ export function Scene() {
   return (
     <>
       <PerspectiveCamera makeDefault fov={50} position={[0, 0, 5]} near={0.1} far={100} />
-      <group ref={group} position={[SHAPE_OFFSET_X, 0, 0]}>
+
+      <group ref={group}>
         <lineSegments geometry={edgesGeometry}>
           <lineBasicMaterial color={ACCENT} transparent opacity={0.85} />
         </lineSegments>

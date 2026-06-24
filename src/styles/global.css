@@ -35,7 +35,9 @@ body {
     radial-gradient(60% 50% at 30% 18%, var(--aura), transparent 70%),
     radial-gradient(55% 45% at 78% 72%, var(--aura2), transparent 72%);
 }
-#bg { position: fixed; inset: 0; z-index: 1; pointer-events: none; display: block; }
+/* Full-viewport wrapper for the 3D canvas — fixed to the window, behind content. */
+#bg { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; pointer-events: none; }
+#bg canvas { display: block; width: 100% !important; height: 100% !important; }
 .stage { position: relative; z-index: 2; }
 
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
