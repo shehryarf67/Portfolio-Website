@@ -7,6 +7,10 @@ import { usePointer } from '../hooks/usePointer'
 const ACCENT = '#8b7cf6'
 const ACCENT2 = '#22d3ee'
 const DUST_COUNT = 520
+// World-space x offset that pushes the shape to the right of the hero.
+// (The prototype keeps it centred via lookAt(origin); this is a deliberate
+// placement change. ~1 unit ≈ 12% of screen width, so 1.3 ≈ centre at ~66%.)
+const SHAPE_OFFSET_X = 1.3
 
 /**
  * Declarative R3F rebuild of the prototype's Three.js scene:
@@ -76,7 +80,7 @@ export function Scene() {
   return (
     <>
       <PerspectiveCamera makeDefault fov={50} position={[0, 0, 5]} near={0.1} far={100} />
-      <group ref={group}>
+      <group ref={group} position={[SHAPE_OFFSET_X, 0, 0]}>
         <lineSegments geometry={edgesGeometry}>
           <lineBasicMaterial color={ACCENT} transparent opacity={0.85} />
         </lineSegments>
