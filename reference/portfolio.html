@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shehryar — Fullstack engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #e9ecf3;
+    --muted: rgba(233, 236, 243, 0.62);
+    --faint: rgba(233, 236, 243, 0.38);
+    --glass: rgba(255, 255, 255, 0.05);
+    --glass-strong: rgba(255, 255, 255, 0.08);
+    --stroke: rgba(255, 255, 255, 0.12);
+    --stroke-soft: rgba(255, 255, 255, 0.07);
+    --accent: #8b7cf6;
+    --accent2: #22d3ee;
+    --bgcolor: #0b0d12;
+    --aura: rgba(139, 124, 246, 0.22);
+    --aura2: rgba(34, 211, 238, 0.14);
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: var(--font-body);
+    background: var(--bgcolor);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .aura {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(60% 50% at 30% 18%, var(--aura), transparent 70%),
+      radial-gradient(55% 45% at 78% 72%, var(--aura2), transparent 72%);
+  }
+  #bg { position: fixed; inset: 0; z-index: 1; pointer-events: none; display: block; }
+  .stage { position: relative; z-index: 2; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- nav ---------- */
+  .nav {
+    position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+    z-index: 50; width: calc(100% - 36px); max-width: 1120px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 11px 11px 11px 20px;
+    background: var(--glass-strong); border: 1px solid var(--stroke);
+    border-radius: 100px;
+    backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+  }
+  .brand { font-family: var(--font-display); font-weight: 700; font-size: 16px; letter-spacing: -0.01em; text-decoration: none; color: var(--ink); }
+  .brand span { color: var(--accent); }
+  .nav-links { display: flex; align-items: center; gap: 4px; }
+  .nav-links a {
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    text-decoration: none; padding: 8px 14px; border-radius: 100px; transition: color 0.25s ease, background 0.25s ease;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+  .nav-links a.cta { background: var(--accent); color: #0b0d12; font-weight: 500; }
+  .nav-links a.cta:hover { filter: brightness(1.08); }
+
+  /* ---------- shared bits ---------- */
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--accent2);
+    display: inline-flex; align-items: center; gap: 9px;
+  }
+  .eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--accent2); opacity: 0.7; }
+
+  .btn {
+    font-family: var(--font-body); font-weight: 500; font-size: 14.5px; color: var(--ink);
+    background: var(--glass-strong); border: 1px solid var(--stroke); border-radius: 12px;
+    padding: 13px 22px; cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 9px;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+  }
+  .btn:hover { background: rgba(255,255,255,0.11); transform: translateY(-2px); }
+  .btn.primary { background: var(--accent); color: #0b0d12; border-color: transparent; }
+  .btn.primary:hover { filter: brightness(1.08); background: var(--accent); }
+  .arrow { transition: transform 0.25s ease; }
+  .btn:hover .arrow { transform: translateX(3px); }
+
+  section { position: relative; }
+  .section-head { margin-bottom: 44px; }
+  .section-head h2 {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: clamp(28px, 5vw, 44px); letter-spacing: -0.02em; margin-top: 14px;
+  }
+
+  /* ---------- hero ---------- */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 120px 28px 80px;
+  }
+  .hero .name {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(48px, 11vw, 132px); line-height: 0.95; letter-spacing: -0.04em;
+    margin: 26px 0 22px;
+    background: linear-gradient(180deg, #fff 0%, rgba(233,236,243,0.7) 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero .lede { font-size: clamp(16px, 2.4vw, 20px); color: var(--muted); max-width: 540px; line-height: 1.6; margin-bottom: 34px; }
+  .hero .cta { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .scrollhint {
+    position: absolute; bottom: 34px; left: 50%; transform: translateX(-50%);
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--faint); display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .scrollhint .line { width: 1px; height: 34px; background: linear-gradient(var(--accent2), transparent); animation: drift 2.2s ease-in-out infinite; }
+  @keyframes drift { 0%,100%{ transform: scaleY(0.5); opacity:0.4 } 50%{ transform: scaleY(1); opacity:1 } }
+
+  /* ---------- work ---------- */
+  .work { padding: 60px 0 120px; }
+  .work .section-head { text-align: center; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .card {
+    position: relative; background: var(--glass); border: 1px solid var(--stroke-soft);
+    border-radius: 18px; padding: 28px;
+    backdrop-filter: blur(16px) saturate(130%); -webkit-backdrop-filter: blur(16px) saturate(130%);
+    transform-style: preserve-3d; will-change: transform; overflow: hidden;
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .card::before {
+    content: ""; position: absolute; inset: 0; border-radius: 18px;
+    background: radial-gradient(120% 90% at 0% 0%, rgba(255,255,255,0.07), transparent 55%);
+    opacity: 0; transition: opacity 0.3s ease; pointer-events: none;
+  }
+  .card:hover { border-color: var(--stroke); background: var(--glass-strong); box-shadow: 0 24px 60px -30px rgba(0,0,0,0.7); }
+  .card:hover::before { opacity: 1; }
+  .card .pnum { font-family: var(--font-mono); font-size: 12px; color: var(--accent2); letter-spacing: 0.05em; }
+  .card h3 { font-family: var(--font-display); font-weight: 500; font-size: 22px; margin: 14px 0 9px; letter-spacing: -0.01em; }
+  .card p { font-size: 14.5px; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+  .tag { font-family: var(--font-mono); font-size: 11px; color: var(--faint); border: 1px solid var(--stroke-soft); border-radius: 6px; padding: 4px 8px; }
+
+  /* ---------- about ---------- */
+  .about { padding: 60px 0; }
+  .about-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 48px; align-items: start; }
+  .about-grid p { font-size: clamp(17px, 2.2vw, 21px); line-height: 1.65; color: var(--ink); margin-bottom: 22px; }
+  .about-grid p.dim { color: var(--muted); font-size: 16px; }
+  .now {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 6px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+    background: var(--glass); border: 1px solid var(--stroke-soft); border-radius: 100px; padding: 8px 16px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent2); box-shadow: 0 0 0 0 var(--accent2); animation: pulse 2.2s ease-out infinite; }
+  @keyframes pulse { 0%{ box-shadow: 0 0 0 0 rgba(34,211,238,0.5) } 70%{ box-shadow: 0 0 0 9px rgba(34,211,238,0) } 100%{ box-shadow: 0 0 0 0 rgba(34,211,238,0) } }
+
+  /* ---------- stack ---------- */
+  .stack { padding: 60px 0; }
+  .stack-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .stack-card {
+    background: var(--glass); border: 1px solid var(--stroke-soft); border-radius: 18px; padding: 26px;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  }
+  .stack-card h3 { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+  .stack-card ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .stack-card li { font-size: 15px; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+  .stack-card li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent2); flex: none; }
+
+  /* ---------- contact ---------- */
+  .contact { padding: 90px 0 70px; text-align: center; }
+  .contact h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(40px, 8vw, 88px); letter-spacing: -0.03em; line-height: 1; margin: 18px 0 22px; }
+  .contact .sub { color: var(--muted); font-size: clamp(16px, 2.2vw, 19px); max-width: 460px; margin: 0 auto 36px; line-height: 1.6; }
+  .contact .links { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  footer { border-top: 1px solid var(--stroke-soft); padding: 28px 0 40px; text-align: center; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  footer span { font-family: var(--font-mono); font-size: 12px; color: var(--faint); }
+
+  /* ---------- scroll reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.8,.2,1); }
+  .reveal.go { opacity: 1; transform: none; }
+  .stagger.go > * { animation: rise 0.7s cubic-bezier(.2,.8,.2,1) backwards; }
+  .stagger.go > *:nth-child(1){ animation-delay: 0.05s } .stagger.go > *:nth-child(2){ animation-delay: 0.13s }
+  .stagger.go > *:nth-child(3){ animation-delay: 0.21s } .stagger.go > *:nth-child(4){ animation-delay: 0.29s }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px) } to { opacity: 1; transform: none } }
+
+  @media (max-width: 860px) {
+    .grid, .stack-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; gap: 24px; }
+    .nav-links a:not(.cta) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .scrollhint .line, .dot { animation: none; }
+    .reveal { opacity: 1; transform: none; }
+    .stagger.go > * { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="aura"></div>
+<canvas id="bg"></canvas>
+
+<nav class="nav">
+  <a href="#top" class="brand">SH<span>.</span></a>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#stack">Stack</a>
+    <a href="#contact" class="cta">Contact</a>
+  </div>
+</nav>
+
+<div class="stage" id="top">
+
+  <header class="hero">
+    <div class="reveal">
+      <span class="eyebrow">Fullstack engineer</span>
+    </div>
+    <h1 class="name reveal">Shehryar</h1>
+    <p class="lede reveal">I build web products end to end — real-time backends, clean APIs, and front-ends people actually enjoy using.</p>
+    <div class="cta reveal">
+      <a href="#work" class="btn primary">View work <span class="arrow">→</span></a>
+      <a href="#contact" class="btn">Get in touch</a>
+    </div>
+    <div class="scrollhint"><span>scroll</span><span class="line"></span></div>
+  </header>
+
+  <section class="work" id="work">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Selected work</span>
+        <h2>Things I've built</h2>
+      </div>
+      <div class="grid stagger" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="reveal">
+          <span class="eyebrow">About</span>
+        </div>
+        <div class="reveal">
+          <p>I'm a fullstack developer who likes owning a product from the database to the last pixel — real-time systems, authentication, APIs, and the interactive front-ends that sit on top of them.</p>
+          <p class="dim">I learn by shipping. Most of what I know came from building real things, breaking them, and fixing them — not from tutorials alone. I care about code that's clean enough to come back to and interfaces that feel considered.</p>
+          <span class="now"><span class="dot"></span>Currently building a real-time collaborative canvas</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stack" id="stack">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Toolkit</span>
+        <h2>What I work with</h2>
+      </div>
+      <div class="stack-grid stagger">
+        <div class="stack-card">
+          <h3>Frontend</h3>
+          <ul><li>React &amp; Next.js</li><li>TypeScript</li><li>Three.js / React Three Fiber</li><li>GSAP</li><li>Tailwind CSS</li></ul>
+        </div>
+        <div class="stack-card">
+          <h3>Backend</h3>
+          <ul><li>Node.js &amp; Express</li><li>Socket.IO (real-time)</li><li>REST APIs</li><li>JWT &amp; auth from scratch</li><li>PostgreSQL</li></ul>
+        </div>
+        <div class="stack-card">
+          <h3>Tooling &amp; infra</h3>
+          <ul><li>Vite</li><li>Git &amp; GitHub</li><li>Vercel</li><li>Railway / Fly.io</li><li>Docker</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap reveal">
+      <span class="eyebrow" style="justify-content:center;">Contact</span>
+      <h2>Let's build something.</h2>
+      <p class="sub">Open to fullstack roles, freelance work, and interesting collaborations.</p>
+      <div class="links">
+        <a href="mailto:hello@shehryar.dev" class="btn primary">hello@shehryar.dev <span class="arrow">→</span></a>
+        <a href="#" class="btn">GitHub</a>
+        <a href="#" class="btn">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Shehryar</span>
+      <span>Designed &amp; built from scratch</span>
+    </div>
+  </footer>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- projects (placeholder copy, real stack; fullstack-led order) ---------- */
+  var PROJECTS = [
+    { n: '01', title: 'Collabcanvas', desc: 'A real-time collaborative whiteboard. Multi-user sync, live presence, and hand-rolled JWT auth — front-end through to the socket server.', tags: ['Next.js', 'Socket.IO', 'JWT auth'] },
+    { n: '02', title: 'Instax Mini 12', desc: 'A scroll-driven 3D product showcase — an interactive camera you can spin, configure, and inspect in the browser.', tags: ['React Three Fiber', 'GSAP', 'Vite'] },
+    { n: '03', title: 'DocChat', desc: 'Retrieval-augmented Q&A over your own documents — embeddings, vector search, and a clean chat interface.', tags: ['RAG', 'Embeddings', 'Vector search'] },
+    { n: '04', title: 'Devtool (shipped)', desc: 'A small command-line tool that automated a recurring chore in my own workflow — now published and used by others.', tags: ['TypeScript', 'CLI', 'npm'] }
+  ];
+  function esc(s){ return s.replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+  document.getElementById('grid').innerHTML = PROJECTS.map(function (p) {
+    return '<article class="card"><span class="pnum">' + p.n + '</span><h3>' + esc(p.title) + '</h3><p>' + esc(p.desc) +
+      '</p><div class="tags">' + p.tags.map(function(t){ return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</div></article>';
+  }).join('');
+
+  /* ---------- card 3D tilt ---------- */
+  document.querySelectorAll('.card').forEach(function (card) {
+    card.addEventListener('pointermove', function (e) {
+      if (REDUCED) return;
+      var r = card.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - 0.5;
+      var py = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = 'perspective(900px) rotateX(' + (-py * 9) + 'deg) rotateY(' + (px * 9) + 'deg) translateZ(12px)';
+    });
+    card.addEventListener('pointerleave', function () { card.style.transform = ''; });
+  });
+
+  /* ---------- scroll reveal + scrollspy ---------- */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('go'); io.unobserve(en.target); } });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal, .stagger').forEach(function (el) { io.observe(el); });
+
+    var links = document.querySelectorAll('.nav-links a[href^="#"]');
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          links.forEach(function (l) { l.classList.toggle('active', l.getAttribute('href') === '#' + en.target.id); });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('section[id], header[id]').forEach(function (s) { spy.observe(s); });
+  } else {
+    document.querySelectorAll('.reveal, .stagger').forEach(function (el) { el.classList.add('go'); });
+  }
+
+  /* ---------- pointer for 3D parallax ---------- */
+  var pointer = { x: 0, y: 0 };
+  window.addEventListener('pointermove', function (e) {
+    pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+    pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
+  }, { passive: true });
+
+  /* ---------- Three.js: wireframe icosahedron + dust ---------- */
+  if (!window.THREE) return;
+  var canvas = document.getElementById('bg');
+  var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(0x000000, 0);
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
+  camera.position.set(0, 0, 5);
+  var clock = new THREE.Clock();
+
+  var c1 = new THREE.Color('#8b7cf6'), c2 = new THREE.Color('#22d3ee');
+  var g = new THREE.Group();
+  var ico = new THREE.IcosahedronGeometry(1.65, 1);
+  var edges = new THREE.LineSegments(new THREE.EdgesGeometry(ico), new THREE.LineBasicMaterial({ color: c1, transparent: true, opacity: 0.85 }));
+  var shell = new THREE.Mesh(ico.clone(), new THREE.MeshBasicMaterial({ color: c2, transparent: true, opacity: 0.05, side: THREE.DoubleSide }));
+  var inner = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(0.95, 0)), new THREE.LineBasicMaterial({ color: c2, transparent: true, opacity: 0.55 }));
+  g.add(edges, shell, inner);
+
+  var N = 520, pos = new Float32Array(N * 3);
+  for (var i = 0; i < N; i++) {
+    var r = 3 + Math.random() * 4, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
+    pos[i*3] = r*Math.sin(ph)*Math.cos(th); pos[i*3+1] = r*Math.sin(ph)*Math.sin(th); pos[i*3+2] = r*Math.cos(ph);
+  }
+  var pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  var dust = new THREE.Points(pg, new THREE.PointsMaterial({ color: c1, size: 0.022, transparent: true, opacity: 0.55 }));
+  g.add(dust);
+  scene.add(g);
+
+  function resize() {
+    var w = window.innerWidth, h = window.innerHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function frame() {
+    var t = clock.getElapsedTime();
+    g.rotation.y = t * 0.12 + pointer.x * 0.35;
+    g.rotation.x = pointer.y * 0.22;
+    inner.rotation.y = -t * 0.3; inner.rotation.x = t * 0.18;
+    dust.rotation.y = t * 0.03;
+    camera.position.x += (pointer.x * 0.4 - camera.position.x) * 0.04;
+    camera.position.y += (-pointer.y * 0.3 - camera.position.y) * 0.04;
+    camera.lookAt(0, 0, 0);
+    renderer.render(scene, camera);
+  }
+
+  var raf = null;
+  function loop() { raf = requestAnimationFrame(loop); frame(); }
+  if (REDUCED) { frame(); }
+  else {
+    loop();
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+      else if (!raf) { loop(); }
+    });
+  }
+})();
+</script>
+</body>
+</html>
