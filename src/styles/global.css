@@ -208,7 +208,8 @@ section { position: relative; }
 
 /* ---------- stack ---------- */
 .stack { padding: 60px 0; }
-.stack-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.stack .section-head { text-align: center; }
+.stack-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; max-width: 820px; margin: 0 auto; }
 .stack-card {
   background: var(--glass); border: 1px solid var(--stroke-soft); border-radius: 18px; padding: 26px;
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
