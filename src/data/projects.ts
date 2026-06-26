@@ -37,7 +37,7 @@ export const projects: Project[] = [
     n: '02',
     title: 'Instax Mini 12',
     desc: 'A scroll-driven 3D product showcase — an interactive camera you can spin, configure, and inspect in the browser.',
-    tags: ['React Three Fiber', 'GSAP', 'Vite'],
+    tags: ['React Three Fiber', 'GSAP', 'Three.js'],
     // --- Your R3F project media ---
     url: 'https://instaxfujifilm.vercel.app/',
     cover: '/projects/r3f-cover.png',
