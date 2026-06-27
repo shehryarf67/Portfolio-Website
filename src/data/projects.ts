@@ -42,7 +42,7 @@ export const projects: Project[] = [
     url: 'https://instaxfujifilm.vercel.app/',
     cover: '/projects/r3f-cover.png',
     // Paste your Vimeo *embed* URL here, e.g. 'https://player.vimeo.com/video/123456789'
-    embed: '',
+    embed: 'https://player.vimeo.com/video/1205056677',
     shots: ['/projects/r3f-1.jpg', '/projects/r3f-2.jpg', '/projects/r3f-3.jpg'],
   },
   {
